@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Simplistic MPA Web App</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.7/htmx.min.js" 
+        integrity="sha512-IisGoumHahmfNIhP4wUV3OhgQZaaDBuD6IG4XlyjT77IUkwreZL3T3afO4xXuDanSalZ57Un+UlAbarQjNZCTQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+    <h1>ToDos</h1>
+
+    <!-- ToDos received on page load -->
+    <ul id="todos">
+        {{ range .todos }}
+            <li>
+                {{.Title}} - {{.Status}}
+                <button hx-delete="/todos/{{.Id}}">Delete</button>
+            </li>
+        
+        {{else}}
+            <li>No tasks found</li>
+        {{end}}
+    </ul>
+
+    <form 
+    hx-post="/todos"
+    hx-target="#todos"
+    hx-swap="beforeend">
+        <input type="text" name="title" id="td-title">
+        <input type="text" name="status" id="td-status">
+
+        <input type="submit" value="Add">
+    </form>
+</body>
+</html>
